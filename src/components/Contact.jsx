@@ -1,7 +1,8 @@
 import { useState } from 'react';
+import emailjs from '@emailjs/browser';
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
 
   const handleChange = (e) => {
@@ -9,20 +10,52 @@ const Contact = () => {
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      setStatus({ submitting: false, submitted: false, error: "Please fill out all fields." });
+
+    if (formData.website.trim()) {
       return;
     }
-    
+
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        submitting: false,
+        submitted: false,
+        error: 'The contact form is not configured yet. Please email me directly at g.mujtaba.dev@gmail.com.',
+      });
+      return;
+    }
+
     setStatus({ submitting: true, submitted: false, error: null });
-    
-    // Simulate a successful form submission API call
-    setTimeout(() => {
+
+    try {
+      await emailjs.send(
+        serviceId,
+        templateId,
+        {
+          from_name: formData.name.trim(),
+          reply_to: formData.email.trim(),
+          message: formData.message.trim(),
+        },
+        { publicKey },
+      );
+
       setStatus({ submitting: false, submitted: true, error: null });
-      setFormData({ name: '', email: '', message: '' });
-    }, 1200);
+      setFormData({ name: '', email: '', message: '', website: '' });
+    } catch (error) {
+      console.error('EmailJS contact submission failed', error);
+      setStatus({
+        submitting: false,
+        submitted: false,
+        error: error?.status === 429
+          ? 'The message service is busy. Please wait a moment and try again, or email me directly.'
+          : 'I could not send your message. Please try again or email me directly at g.mujtaba.dev@gmail.com.',
+      });
+    }
   };
 
   return (
@@ -78,7 +111,7 @@ const Contact = () => {
           {/* Right Column: Dynamic Form */}
           <div className="md:col-span-7 card p-8 relative">
             {status.submitted ? (
-              <div className="text-center py-10 animate-fade-in">
+              <div className="text-center py-10 animate-fade-in" role="status" aria-live="polite">
                 <div className="inline-flex items-center justify-center w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 mb-6 border border-emerald-200 dark:border-emerald-900/30">
                   <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
@@ -86,7 +119,7 @@ const Contact = () => {
                 </div>
                 <h3 className="text-2xl font-bold text-slate-800 dark:text-white mb-2">Message Sent!</h3>
                 <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed max-w-sm mx-auto mb-8 font-normal">
-                  Thank you for reaching out. I've received your message and will respond within 24 hours.
+                  The email service accepted your message. Thank you for reaching out!
                 </p>
                 <button 
                   onClick={() => setStatus({ submitting: false, submitted: false, error: null })}
@@ -97,8 +130,20 @@ const Contact = () => {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5">
+                <div className="absolute -left-[9999px]" aria-hidden="true">
+                  <label htmlFor="website">Leave this field empty</label>
+                  <input
+                    id="website"
+                    name="website"
+                    type="text"
+                    value={formData.website}
+                    onChange={handleChange}
+                    autoComplete="off"
+                    tabIndex={-1}
+                  />
+                </div>
                 {status.error && (
-                  <div className="p-4 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-semibold rounded-xl border border-rose-100 dark:border-rose-900/30">
+                  <div role="alert" aria-live="assertive" className="p-4 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 text-xs font-semibold rounded-xl border border-rose-100 dark:border-rose-900/30">
                     {status.error}
                   </div>
                 )}
@@ -111,6 +156,7 @@ const Contact = () => {
                     value={formData.name}
                     onChange={handleChange}
                     placeholder="John Doe"
+                    autoComplete="name"
                     required
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium" 
                   />
@@ -124,6 +170,7 @@ const Contact = () => {
                     value={formData.email}
                     onChange={handleChange}
                     placeholder="john@example.com"
+                    autoComplete="email"
                     required
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium" 
                   />

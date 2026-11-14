@@ -29,6 +29,12 @@ A modern Vite + React portfolio website for a MERN Stack developer. The site hig
 - src/index.css: theme variables and shared utility classes
 - public: static assets such as images and icons
 
+## Contact form setup
+
+The contact form sends messages through EmailJS. Copy `.env.example` to `.env.local` and set the service ID, template ID, and public key from your EmailJS account. Restart the Vite dev server after changing environment variables.
+
+Configure the EmailJS template to use `{{from_name}}`, `{{reply_to}}`, and `{{message}}`, and set the recipient in the EmailJS dashboard. `VITE_` values are included in the browser bundle, so only use the EmailJS public key here; never put a private key or access token in a `VITE_` variable.
+
 ## Notes
 
 This project is designed to present a developer portfolio and can be customized with your own bio, projects, and social links.
