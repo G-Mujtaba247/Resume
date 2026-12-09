@@ -4,6 +4,7 @@ const Projects = () => {
   const projects = [
     {
       title: "Explore Pakistan",
+      category: "Travel Platform",
       description: "A destination-focused tourism platform for exploring scenic locations across Pakistan, with immersive media, curated travel discovery, and responsive user flows.",
       tags: ["React 19", "Vite", "Tailwind CSS", "Travel UX"],
       image: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
@@ -12,6 +13,7 @@ const Projects = () => {
     },
     {
       title: "Cars & Bikes Showcase",
+      category: "Vehicle Marketplace",
       description: "A modern vehicle marketplace featuring filtering, lead-generation interactions, and an AI-powered assistant for product recommendations and buyer guidance.",
       tags: ["React 19", "Tailwind CSS", "JSON Server", "Gemini API"],
       image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
@@ -20,6 +22,7 @@ const Projects = () => {
     },
     {
       title: "eLearning Tracker",
+      category: "Education Dashboard",
       description: "A full-stack academic dashboard for tracking assignments, monitoring learner progress, and visualizing performance through role-based analytics and secure sessions.",
       tags: ["MERN Stack", "MongoDB Atlas", "Node.js", "Express", "Charts"],
       image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
@@ -29,69 +32,81 @@ const Projects = () => {
   ];
 
   return (
-    <section id="projects" className="section-padding bg-slate-50/50 dark:bg-dark-bg/40">
+    <section id="projects" className="section-padding bg-slate-50/70 dark:bg-dark-bg/40">
       <div className="container mx-auto">
-        <div className="text-center mb-20">
-          <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+        <div className="mb-12 md:mb-16 max-w-2xl">
+          <p className="mb-3 text-sm font-bold uppercase tracking-[0.24em] text-brand-600 dark:text-brand-400">
+            Selected work
+          </p>
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Recent Creations
           </h2>
-          <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">A selection of my core full-stack and frontend projects</p>
-          <div className="w-16 h-1 bg-brand-500 mx-auto rounded-full mt-4"></div>
+          <p className="mt-4 max-w-xl text-base md:text-lg leading-relaxed text-slate-500 dark:text-slate-400">
+            A selection of full-stack and frontend products focused on useful interactions, clear information, and polished experiences.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
           {projects.map((project, idx) => (
-            <div key={idx} className="card group hover:scale-[1.02] hover:-translate-y-1 transition-all duration-300">
-              <div className="relative overflow-hidden h-52">
+            <article
+              key={project.title}
+              className="card group flex h-full flex-col border-slate-200/80 dark:border-slate-800/80 hover:-translate-y-2"
+            >
+              <div className="relative h-56 overflow-hidden">
                 <img 
                   src={project.image} 
                   alt={project.title} 
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
+                  className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />
-                {/* Glass Hover Overlay */}
-                <div className="absolute inset-0 bg-slate-950/40 backdrop-blur-sm opacity-0 group-hover:opacity-100 transition-all duration-350 flex items-center justify-center space-x-4">
-                  <a 
-                    href={project.githubUrl} 
-                    target="_blank" 
-                    rel="noreferrer" 
-                    className="p-3 bg-white dark:bg-slate-900 rounded-xl text-slate-700 dark:text-white hover:scale-110 active:scale-95 transition-transform shadow-md cursor-pointer border border-slate-200/10"
-                    title="GitHub Repository"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
-                  </a>
-                  <a 
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-3 bg-white dark:bg-slate-900 rounded-xl text-slate-700 dark:text-white hover:scale-110 active:scale-95 transition-transform shadow-md cursor-pointer border border-slate-200/10"
-                    title="View Project"
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                  </a>
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/75 via-slate-950/5 to-transparent" />
+                <div className="absolute left-5 top-5 rounded-full border border-white/30 bg-slate-950/45 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-md">
+                  0{idx + 1}
                 </div>
+                <span className="absolute bottom-5 left-5 rounded-full bg-white/95 px-3 py-1.5 text-xs font-bold text-slate-800 shadow-lg">
+                  {project.category}
+                </span>
               </div>
 
-              {/* Project Card Info */}
-              <div className="p-6.5">
-                <h3 className="text-xl font-bold text-slate-800 dark:text-white mb-2.5 group-hover:text-brand-500 dark:group-hover:text-brand-400 transition-colors">
+              <div className="flex flex-1 flex-col p-6">
+                <h3 className="text-xl font-bold text-slate-800 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
                   {project.title}
                 </h3>
-                <p className="text-slate-600 dark:text-slate-400 text-sm mb-5 leading-relaxed font-normal">
+                <p className="mt-3 text-sm leading-6 text-slate-600 dark:text-slate-400">
                   {project.description}
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="mt-5 flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
                     <span 
                       key={tag} 
-                      className="px-3 py-1 bg-brand-50 dark:bg-brand-950/30 text-brand-600 dark:text-brand-400 text-xs font-semibold rounded-full border border-brand-100/30 dark:border-brand-900/30"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-bold text-slate-600 dark:border-slate-700/70 dark:bg-slate-800/60 dark:text-slate-300"
                     >
                       {tag}
                     </span>
                   ))}
                 </div>
+                <div className="mt-auto grid grid-cols-2 gap-3 pt-6">
+                  <a
+                    href={project.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 transition-all duration-200 hover:border-brand-500/50 hover:text-brand-600 hover:-translate-y-0.5 dark:border-slate-700 dark:bg-slate-800/70 dark:text-slate-200 dark:hover:border-brand-400/50 dark:hover:text-brand-400"
+                  >
+                    <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    Code
+                  </a>
+                  <a
+                    href={project.liveUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-3 text-sm font-bold text-white shadow-md shadow-brand-500/20 transition-all duration-200 hover:bg-brand-700 hover:-translate-y-0.5"
+                  >
+                    Live demo
+                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                  </a>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
