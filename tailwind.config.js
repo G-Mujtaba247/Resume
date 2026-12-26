@@ -7,13 +7,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: "#1f2937",
-        secondary: "#3b82f6",
-        accent: "#60a5fa",
-        background: "#f3f4f6",
+        primary: "#4f46e5",
+        secondary: "#14b8a6",
+        accent: "#8b5cf6",
+        background: "#f7f8fc",
       },
       fontFamily: {
-        sans: ['Inter', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+        display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
       }
     },
   },
