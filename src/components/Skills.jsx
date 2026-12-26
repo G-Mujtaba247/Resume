@@ -40,7 +40,7 @@ const Skills = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Technical Arsenal
+            Technical Skills
           </h2>
           <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Languages, frameworks, databases, and workflow utilities</p>
           <div className="w-16 h-1 bg-brand-500 mx-auto rounded-full mt-4"></div>
@@ -90,7 +90,14 @@ const Skills = () => {
               </div>
 
               {/* Progress track */}
-              <div className="w-full bg-slate-100 dark:bg-slate-800/60 rounded-full h-2">
+              <div
+                className="w-full bg-slate-100 dark:bg-slate-800/60 rounded-full h-2"
+                role="progressbar"
+                aria-label={`${skill.name} proficiency`}
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow={parseInt(skill.level, 10)}
+              >
                 <div 
                   className={`bg-gradient-to-r ${skill.color} h-2 rounded-full transition-all duration-1000 ease-out`} 
                   style={{ width: skill.level }}

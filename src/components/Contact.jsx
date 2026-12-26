@@ -4,10 +4,27 @@ import emailjs from '@emailjs/browser';
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
   const [status, setStatus] = useState({ submitting: false, submitted: false, error: null });
+  const [errors, setErrors] = useState({});
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) {
+      setErrors((prev) => ({ ...prev, [name]: undefined }));
+    }
+  };
+
+  const validateForm = () => {
+    const nextErrors = {};
+    if (!formData.name.trim()) nextErrors.name = 'Enter your name.';
+    if (!formData.email.trim()) {
+      nextErrors.email = 'Enter your email address.';
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = 'Enter a valid email address.';
+    }
+    if (!formData.message.trim()) nextErrors.message = 'Enter a message.';
+    setErrors(nextErrors);
+    return Object.keys(nextErrors).length === 0;
   };
 
   const handleSubmit = async (e) => {
@@ -16,6 +33,7 @@ const Contact = () => {
     if (formData.website.trim()) {
       return;
     }
+    if (!validateForm()) return;
 
     const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
     const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
@@ -47,7 +65,6 @@ const Contact = () => {
       setStatus({ submitting: false, submitted: true, error: null });
       setFormData({ name: '', email: '', message: '', website: '' });
     } catch (error) {
-      console.error('EmailJS contact submission failed', error);
       setStatus({
         submitting: false,
         submitted: false,
@@ -63,7 +80,7 @@ const Contact = () => {
       <div className="container mx-auto">
         <div className="text-center mb-20">
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Get In Touch
+            Get in touch
           </h2>
           <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">Let's talk about your next project or role</p>
           <div className="w-16 h-1 bg-brand-500 mx-auto rounded-full mt-4"></div>
@@ -155,11 +172,14 @@ const Contact = () => {
                     name="name"
                     value={formData.name}
                     onChange={handleChange}
-                    placeholder="John Doe"
+                    placeholder="Your name"
                     autoComplete="name"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium" 
+                    aria-invalid={Boolean(errors.name)}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium"
                   />
+                  {errors.name && <p id="name-error" className="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{errors.name}</p>}
                 </div>
                 <div>
                   <label htmlFor="email" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Email</label>
@@ -169,11 +189,14 @@ const Contact = () => {
                     name="email"
                     value={formData.email}
                     onChange={handleChange}
-                    placeholder="john@example.com"
+                    placeholder="you@company.com"
                     autoComplete="email"
                     required
-                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium" 
+                    aria-invalid={Boolean(errors.email)}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
+                    className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium"
                   />
+                  {errors.email && <p id="email-error" className="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{errors.email}</p>}
                 </div>
                 <div>
                   <label htmlFor="message" className="block text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Message</label>
@@ -183,10 +206,13 @@ const Contact = () => {
                     rows="4" 
                     value={formData.message}
                     onChange={handleChange}
-                    placeholder="Hi Ghulam, I would love to discuss a project..."
+                    placeholder="Tell me about the role or project..."
                     required
+                    aria-invalid={Boolean(errors.message)}
+                    aria-describedby={errors.message ? 'message-error' : undefined}
                     className="w-full px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/50 text-slate-800 dark:text-slate-200 focus:ring-2 focus:ring-brand-500/20 focus:border-brand-500 outline-none transition-all placeholder:text-slate-400/80 text-sm font-medium resize-none"
                   ></textarea>
+                  {errors.message && <p id="message-error" className="mt-1.5 text-xs font-semibold text-rose-600 dark:text-rose-400">{errors.message}</p>}
                 </div>
                 <button 
                   type="submit" 

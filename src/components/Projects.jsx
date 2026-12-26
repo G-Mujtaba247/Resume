@@ -55,7 +55,9 @@ const Projects = () => {
               <div className="relative h-56 overflow-hidden">
                 <img 
                   src={project.image} 
-                  alt={project.title} 
+                  alt={`${project.title} project preview`}
+                  width="600"
+                  height="224"
                   className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                   loading="lazy"
                 />

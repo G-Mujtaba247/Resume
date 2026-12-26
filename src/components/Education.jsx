@@ -2,14 +2,14 @@ const Education = () => {
   const educationList = [
     {
       degree: "Bachelor of Science in Computer Science",
-      institution: "Tech University",
+      institution: "University",
       duration: "Sep 2017 - May 2021",
       description: "Graduated with Honors. Coursework included Data Structures, Algorithms, Web Development, and Database Systems. Led the university coding club for 2 years.",
       tags: ["Computer Science", "Web Development", "Algorithms"]
     },
     {
       degree: "Full Stack Web Development Bootcamp",
-      institution: "Code Masters Academy",
+      institution: "Professional Training Provider",
       duration: "Jun 2021 - Aug 2021",
       description: "Intensive 12-week bootcamp focusing on the MERN stack. Built multiple full-stack applications including an e-commerce platform and a social media dashboard.",
       tags: ["MERN Stack", "React", "Node.js"]

@@ -71,3 +71,64 @@
 - Real company names, education history, metrics, and project live URLs are source-of-truth risks. They will be normalized but not fabricated.
 - EmailJS environment configuration is external and cannot be fully verified from the repository.
 
+## Changes made
+
+### Phase 1 — Foundation
+- Added consolidated light/dark design tokens for brand, neutral surfaces, semantic states, spacing, radii, shadows, z-index, breakpoints, and motion in `src/index.css`.
+- Added reusable primary, secondary, and outline button states with hover, active, focus, and disabled behavior.
+- Aligned the Tailwind configuration with the portfolio brand and font pairing.
+- Removed the unused Vite starter `src/App.css` file.
+
+### Phase 2 — Components
+- Standardized shared card, button, badge, alert, and form field utility patterns.
+- Added inline contact-form validation with `aria-invalid` and linked error descriptions.
+- Added semantic progress bar attributes to skill levels.
+- Added explicit theme-button labels and navigation menu controls.
+
+### Phase 3 — Layout and UX
+- Added scroll-aware active navigation state and improved mobile menu accessibility.
+- Added Escape handling for the mobile menu.
+- Improved image dimensions and loading behavior to reduce layout shift.
+- Preserved all existing routes and in-page navigation.
+
+### Phase 4 — Data and content
+- Replaced the `"John Doe"` and `"john@example.com"` contact placeholders with neutral user-facing copy.
+- Replaced generic Education provider names with less speculative labels.
+- Corrected sentence-case headings and labels.
+- Added project preview alt text and a stronger page theme color.
+
+### Phase 5 — Accessibility and quality
+- Removed the unrelated stock profile fallback.
+- Removed console logging from the EmailJS error path.
+- Added active, focus, and disabled behavior to key controls.
+- Retained reduced-motion handling for animations and transitions.
+- Build and lint pass after the polish pass.
+
+## Files touched
+- `AUDIT.md`
+- `index.html`
+- `tailwind.config.js`
+- `src/index.css`
+- `src/App.css` (deleted)
+- `src/components/Navbar.jsx`
+- `src/components/Header.jsx`
+- `src/components/About.jsx`
+- `src/components/Skills.jsx`
+- `src/components/Experience.jsx`
+- `src/components/Education.jsx`
+- `src/components/Projects.jsx`
+- `src/components/Contact.jsx`
+
+## Remaining issues
+- Verify real work history, company names, education institutions, claims, and project metrics before publication.
+- Verify and replace placeholder live demo URLs so each Live demo link opens a deployed product where available.
+- EmailJS credentials and delivery behavior require environment configuration and a live send test.
+- Remote Unsplash project/about images should be moved to optimized local assets for stronger privacy, reliability, and layout stability.
+- Automated interaction tests, visual regression tests, and a browser accessibility audit are not present in the repository.
+
+## Recommended next steps
+- Conduct a 360px, 768px, 1280px, and 1440px visual QA pass in both themes.
+- Add a lightweight test runner for contact validation and mobile navigation behavior.
+- Replace remote showcase images with WebP/AVIF local assets and explicit intrinsic dimensions.
+- Confirm that deployed project URLs, resume contents, metrics, and employment history match the source of truth.
+

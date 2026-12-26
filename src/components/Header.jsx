@@ -16,7 +16,7 @@ const Header = () => {
               <span className="relative inline-flex rounded-full h-2 w-2 bg-brand-500"></span>
             </span>
             <span className="text-xs font-semibold text-brand-700 dark:text-brand-300 uppercase tracking-widest">
-              Open to Opportunities
+              Open to opportunities
             </span>
           </div>
 
@@ -104,11 +104,9 @@ const Header = () => {
               <img
                 src="profile.jpeg"
                 alt="Ghulam Mujtaba"
+                width="320"
+                height="320"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-108"
-                onError={(e) => {
-                  e.target.onerror = null;
-                  e.target.src = "https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80"; // Fallback URL
-                }}
               />
             </div>
           </div>

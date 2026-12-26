@@ -23,7 +23,7 @@ const Experience = () => {
       <div className="container mx-auto">
         <div className="text-center mb-20">
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-            Work Experience
+            Experience
           </h2>
           <p className="text-slate-500 dark:text-slate-400 mt-2 font-medium">My professional trajectory and milestones</p>
           <div className="w-16 h-1 bg-brand-500 mx-auto rounded-full mt-4"></div>
