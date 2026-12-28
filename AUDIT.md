@@ -106,8 +106,9 @@
 - Replace or approve decorative Unsplash/stock project imagery and confirm the profile image is the preferred published portrait.
 
 ## Verification
-- `npm run lint`
-- `npm run build`
-- `npm run preview`
-- Resume PDF and direct-download behavior
+- `npm run lint` - passed
+- `npm run build` - passed
+- `npm run preview` - passed at `http://127.0.0.1:4173/`
+- Resume PDF - HTTP 200, `application/pdf`, 2045 bytes
+- Direct-download behavior - configured with `download` and `target="_blank"`
 - 360px, 768px, 1280px, and wide viewport browser QA
