@@ -1,6 +1,10 @@
 
+import { personalInfo } from '../data/portfolioData';
 
 const Header = () => {
+  const resumeUrl = personalInfo.resumeUrl;
+  const profileUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
+
   return (
     <section id="home" className="min-h-screen flex items-center justify-center section-padding relative overflow-hidden pt-28 bg-slate-50/50 dark:bg-dark-bg/40">
       {/* Background Decorative Elements */}
@@ -40,13 +44,18 @@ const Header = () => {
             <a href="#contact" className="btn-primary w-full sm:w-auto text-center shadow-brand-500/20">
               Let's Collaborate
             </a>
-            <a
-              href="/Ghulam-Mujtaba-Resume.pdf"
-              download="Ghulam-Mujtaba-Resume.pdf"
-              className="btn-secondary w-full sm:w-auto text-center"
-            >
-              Download Resume
-            </a>
+            {resumeUrl && (
+              <a
+                href={resumeUrl}
+                download
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download resume (PDF)"
+                className="btn-secondary w-full sm:w-auto text-center"
+              >
+                Download Resume
+              </a>
+            )}
           </div>
 
           {/* Stats Bar */}
@@ -68,16 +77,16 @@ const Header = () => {
           {/* Socials */}
           <div className="mt-8 flex items-center justify-center md:justify-start space-x-5">
             <a 
-              href="https://github.com/G-Mujtaba247" 
+              href={personalInfo.githubUrl}
               target="_blank" 
-              rel="noreferrer" 
+              rel="noopener noreferrer" 
               className="p-3 bg-white dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700/50 border border-slate-200/50 dark:border-slate-700/50 rounded-xl text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition-all shadow-sm cursor-pointer"
               aria-label="GitHub"
             >
               <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
             </a>
             <a 
-              href="mailto:g.mujtaba.dev@gmail.com" 
+              href={`mailto:${personalInfo.email}`}
               className="p-3 bg-white dark:bg-slate-800/50 hover:bg-slate-100 dark:hover:bg-slate-700/50 border border-slate-200/50 dark:border-slate-700/50 rounded-xl text-slate-500 hover:text-brand-600 dark:text-slate-400 dark:hover:text-brand-400 transition-all shadow-sm cursor-pointer"
               aria-label="Email"
             >
@@ -102,7 +111,7 @@ const Header = () => {
           <div className="relative w-64 h-64 md:w-80 md:h-80 rounded-full p-1.5 bg-gradient-to-tr from-brand-500 via-accent-violet to-accent-cyan shadow-2xl hover:scale-[1.03] transition-all duration-500 flex items-center justify-center group">
             <div className="w-full h-full rounded-full overflow-hidden border-4 border-white dark:border-dark-bg bg-slate-100 dark:bg-slate-800">
               <img
-                src="profile.jpeg"
+                src={profileUrl}
                 alt="Ghulam Mujtaba"
                 width="320"
                 height="320"

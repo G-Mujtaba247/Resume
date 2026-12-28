@@ -1,6 +1,10 @@
 
+import { personalInfo } from '../data/portfolioData';
 
 const About = () => {
+  const resumeUrl = personalInfo.resumeUrl;
+  const profileUrl = `${import.meta.env.BASE_URL}profile.jpeg`;
+
   return (
     <section id="about" className="section-padding bg-white dark:bg-dark-bg/20">
       <div className="container mx-auto">
@@ -20,8 +24,8 @@ const About = () => {
             
             <div className="relative aspect-square md:aspect-[4/3] lg:aspect-square rounded-3xl overflow-hidden shadow-2xl border border-slate-200/50 dark:border-slate-800/50">
               <img 
-                src="https://images.unsplash.com/photo-1605379399642-870262d3d051?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" 
-                alt="Developer workspace"
+                src={profileUrl}
+                alt="Ghulam Mujtaba"
                 width="800"
                 height="800"
                 className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
@@ -67,13 +71,18 @@ const About = () => {
               >
                 Hire Me
               </a>
-              <a 
-                href="/Ghulam-Mujtaba-Resume.pdf"
-                download="Ghulam-Mujtaba-Resume.pdf"
-                className="btn-secondary"
-              >
-                Download CV
-              </a>
+              {resumeUrl && (
+                <a
+                  href={resumeUrl}
+                  download
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Download resume (PDF)"
+                  className="btn-secondary"
+                >
+                  Download Resume
+                </a>
+              )}
             </div>
           </div>
         </div>

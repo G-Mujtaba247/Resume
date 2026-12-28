@@ -1,6 +1,8 @@
 
+import { personalInfo } from '../data/portfolioData';
 
 const Footer = () => {
+  const resumeUrl = personalInfo.resumeUrl;
   return (
     <footer className="bg-slate-950 border-t border-slate-900 text-slate-500 py-16">
       <div className="container mx-auto px-6 text-center">
@@ -25,6 +27,18 @@ const Footer = () => {
           <a href="#experience" className="hover:text-brand-400 transition-colors">Experience</a>
           <a href="#projects" className="hover:text-brand-400 transition-colors">Projects</a>
           <a href="#contact" className="hover:text-brand-400 transition-colors">Contact</a>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download resume (PDF)"
+              className="hover:text-brand-400 transition-colors"
+            >
+              Resume
+            </a>
+          )}
         </div>
 
         {/* Copyright */}

@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { personalInfo } from '../data/portfolioData';
 
 const NAV_LINKS = [
   { name: 'Home', to: '#home' },
@@ -12,6 +13,7 @@ const NAV_LINKS = [
 ];
 
 const Navbar = () => {
+  const resumeUrl = personalInfo.resumeUrl;
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -66,8 +68,8 @@ const Navbar = () => {
         </div>
 
         {/* Desktop Menu */}
-        <div className="hidden md:flex items-center space-x-10">
-          <ul className="flex space-x-8">
+        <div className="hidden lg:flex items-center space-x-6">
+          <ul className="flex space-x-5">
             {NAV_LINKS.map((link) => (
               <li key={link.name}>
                 <a
@@ -87,6 +89,18 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download resume (PDF)"
+              className="btn-outline px-4 py-2"
+            >
+              Resume
+            </a>
+          )}
           
           {/* Theme Toggle Button */}
           <button
@@ -108,7 +122,7 @@ const Navbar = () => {
         </div>
 
         {/* Mobile Menu Button */}
-        <div className="md:hidden flex items-center space-x-3">
+        <div className="lg:hidden flex items-center space-x-3">
           <button
             onClick={toggleTheme}
             className="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 active:scale-95 transition-transform"
@@ -145,7 +159,7 @@ const Navbar = () => {
       </div>
 
       {/* Mobile Menu */}
-      <div id="mobile-navigation" className={`md:hidden absolute top-full left-0 w-full glass-nav shadow-2xl transition-all duration-300 border-t border-slate-200/50 dark:border-slate-800/50 overflow-hidden ${isOpen ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
+      <div id="mobile-navigation" className={`lg:hidden absolute top-full left-0 w-full glass-nav shadow-2xl transition-all duration-300 border-t border-slate-200/50 dark:border-slate-800/50 overflow-hidden ${isOpen ? 'max-h-[32rem] opacity-100' : 'max-h-0 opacity-0 pointer-events-none'}`}>
         <div className="py-4 px-6 flex flex-col space-y-3">
           {NAV_LINKS.map((link) => (
             <a
@@ -162,6 +176,19 @@ const Navbar = () => {
               {link.name}
             </a>
           ))}
+          {resumeUrl && (
+            <a
+              href={resumeUrl}
+              download
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Download resume (PDF)"
+              onClick={() => setIsOpen(false)}
+              className="block font-semibold py-2.5 px-4 rounded-xl text-brand-700 dark:text-brand-300 bg-brand-50 dark:bg-slate-800"
+            >
+              Download Resume
+            </a>
+          )}
         </div>
       </div>
     </nav>
