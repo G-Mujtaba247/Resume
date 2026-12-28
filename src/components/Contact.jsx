@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import emailjs from '@emailjs/browser';
+import { personalInfo } from '../data/portfolioData';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
@@ -43,7 +44,7 @@ const Contact = () => {
       setStatus({
         submitting: false,
         submitted: false,
-        error: 'The contact form is not configured yet. Please email me directly at g.mujtaba.dev@gmail.com.',
+        error: `The contact form is unavailable. Please email me directly at ${personalInfo.email}.`,
       });
       return;
     }
@@ -70,7 +71,7 @@ const Contact = () => {
         submitted: false,
         error: error?.status === 429
           ? 'The message service is busy. Please wait a moment and try again, or email me directly.'
-          : 'I could not send your message. Please try again or email me directly at g.mujtaba.dev@gmail.com.',
+          : `I could not send your message. Please try again or email me directly at ${personalInfo.email}.`,
       });
     }
   };
@@ -104,8 +105,8 @@ const Contact = () => {
                 </div>
                 <div>
                   <h4 className="font-bold text-slate-800 dark:text-white text-sm">Email</h4>
-                  <a href="mailto:g.mujtaba.dev@gmail.com" className="text-slate-600 dark:text-slate-400 text-sm hover:text-brand-500 dark:hover:text-brand-400 transition-colors">
-                    g.mujtaba.dev@gmail.com
+                  <a href={`mailto:${personalInfo.email}`} className="text-slate-600 dark:text-slate-400 text-sm hover:text-brand-500 dark:hover:text-brand-400 transition-colors">
+                    {personalInfo.email}
                   </a>
                 </div>
               </div>
@@ -118,7 +119,7 @@ const Contact = () => {
                 <div>
                   <h4 className="font-bold text-slate-800 dark:text-white text-sm">Location</h4>
                   <p className="text-slate-600 dark:text-slate-400 text-sm">
-                    Lahore, Pakistan
+                    {personalInfo.location}
                   </p>
                 </div>
               </div>

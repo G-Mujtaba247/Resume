@@ -1,6 +1,9 @@
 
+import { useState } from 'react';
 
 const Projects = () => {
+  const [activeCategory, setActiveCategory] = useState('All');
+
   const projects = [
     {
       title: "Explore Pakistan",
@@ -9,7 +12,7 @@ const Projects = () => {
       tags: ["React 19", "Vite", "Tailwind CSS", "Travel UX"],
       image: "https://images.unsplash.com/photo-1527004013197-933c4bb611b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
       githubUrl: "https://github.com/G-Mujtaba247/tourism",
-      liveUrl: "https://github.com/G-Mujtaba247/tourism"
+      liveUrl: ""
     },
     {
       title: "Cars & Bikes Showcase",
@@ -18,7 +21,7 @@ const Projects = () => {
       tags: ["React 19", "Tailwind CSS", "JSON Server", "Gemini API"],
       image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
       githubUrl: "https://github.com/G-Mujtaba247/Cars-Bikes",
-      liveUrl: "https://github.com/G-Mujtaba247/Cars-Bikes"
+      liveUrl: ""
     },
     {
       title: "eLearning Tracker",
@@ -27,7 +30,7 @@ const Projects = () => {
       tags: ["MERN Stack", "MongoDB Atlas", "Node.js", "Express", "Charts"],
       image: "https://images.unsplash.com/photo-1501504905252-473c47e087f8?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
       githubUrl: "https://github.com/G-Mujtaba247/Student-Assignment-Tracker",
-      liveUrl: "https://github.com/G-Mujtaba247/Student-Assignment-Tracker"
+      liveUrl: ""
     }
   ];
 
@@ -46,8 +49,29 @@ const Projects = () => {
           </p>
         </div>
 
+        <div className="mb-8 flex flex-wrap gap-3" aria-label="Filter projects">
+          {['All', ...new Set(projects.map((project) => project.category))].map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => setActiveCategory(category)}
+              aria-pressed={activeCategory === category}
+              className={`min-h-11 rounded-xl px-4 text-sm font-semibold transition-colors ${
+                activeCategory === category
+                  ? 'bg-brand-600 text-white'
+                  : 'border border-slate-200 bg-white text-slate-700 hover:border-brand-500 hover:text-brand-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200'
+              }`}
+            >
+              {category}
+            </button>
+          ))}
+        </div>
+
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-7">
-          {projects.map((project, idx) => (
+          {(activeCategory === 'All'
+            ? projects
+            : projects.filter((project) => project.category === activeCategory)
+          ).map((project, idx) => (
             <article
               key={project.title}
               className="card group flex h-full flex-col border-slate-200/80 dark:border-slate-800/80 hover:-translate-y-2"
@@ -97,15 +121,17 @@ const Projects = () => {
                     <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
                     Code
                   </a>
-                  <a
-                    href={project.liveUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-3 text-sm font-bold text-white shadow-md shadow-brand-500/20 transition-all duration-200 hover:bg-brand-700 hover:-translate-y-0.5"
-                  >
-                    Live demo
-                    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
-                  </a>
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-brand-600 px-3 text-sm font-bold text-white shadow-md shadow-brand-500/20 transition-all duration-200 hover:bg-brand-700 hover:-translate-y-0.5"
+                    >
+                      Live demo
+                      <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M7 17 17 7"></path><path d="M7 7h10v10"></path></svg>
+                    </a>
+                  )}
                 </div>
               </div>
             </article>
