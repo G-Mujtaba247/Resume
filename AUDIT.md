@@ -111,8 +111,8 @@
 - `npm run preview` - passed at `http://127.0.0.1:4173/`
 - Resume PDF - HTTP 200, `application/pdf`, 2045 bytes
 - Direct-download behavior - configured with `download` and `target="_blank"`
+- 360px, 768px, 1280px, and wide viewport browser QA remains recommended
 
 ## Git and deployment status
 - Implementation branch: `feat/ui-polish-resume-vercel`
 - No changes are being merged into `main`.
-- 360px, 768px, 1280px, and wide viewport browser QA
